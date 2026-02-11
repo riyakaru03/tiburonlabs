@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine-Verified Trades | Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: white;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+        }
+
+        /* Animated Background Grid */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(#003366 1px, transparent 1px),
+                linear-gradient(90deg, #003366 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Floating Particles */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00a8e1;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Gradient Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: orbMove 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #00a8e1, transparent);
+            top: -200px;
+            right: -200px;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #003366, transparent);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -10s;
+        }
+
+        @keyframes orbMove {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        /* Progress Indicator */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #00a8e1 0%, #0066cc 100%);
+            z-index: 1000;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(0, 168, 225, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(to right, rgba(0, 51, 102, 0.95), rgba(0, 51, 102, 0.75)), 
+                        url('https://images.unsplash.com/photo-1513828583688-c52646db42da?w=1920&q=90') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 0 80px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 168, 225, 0.1) 0%, transparent 50%);
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #00a8e1 0%, #0066cc 100%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00a8e1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 28px;
+            letter-spacing: -2px;
+            line-height: 1;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero .tagline {
+            font-size: 24px;
+            font-weight: 300;
+            line-height: 1.5;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.5s;
+            z-index: 2;
+        }
+
+        .scroll-indicator div {
+            width: 30px;
+            height: 50px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 25px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+
+        .scroll-indicator div::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollDown 2s infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes scrollDown {
+            0% { top: 10px; opacity: 1; }
+            50% { top: 25px; opacity: 0.5; }
+            100% { top: 10px; opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Executive Summary */
+        .exec-summary {
+            background: #f5f7fa;
+            padding: 50px 80px;
+            border-bottom: 1px solid #d9dde4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .exec-summary-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .exec-summary h2 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #003366;
+            margin-bottom: 32px;
+        }
+
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .key-point {
+            position: relative;
+            padding-left: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .key-point:hover {
+            transform: translateY(-5px);
+        }
+
+        .key-point-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #00a8e1;
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .key-point-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 12px;
+        }
+
+        .key-point-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a4a4a;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            padding: 45px 0;
+            position: relative;
+        }
+
+        .section-number {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00a8e1;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            display: inline-block;
+            padding-left: 16px;
+            border-left: 3px solid #00a8e1;
+        }
+
+        .section-title {
+            font-size: 44px;
+            font-weight: 300;
+            color: #003366;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .section-intro {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            max-width: 900px;
+        }
+
+        /* Stats Hero Grid */
+        .stats-hero {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            margin: 50px 0;
+            background: white;
+            border: 1px solid #e1e5eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 50px 30px;
+            border-right: 1px solid #e1e5eb;
+            position: relative;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #00a8e1;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .stat-number {
+            font-size: 64px;
+            font-weight: 900;
+            color: #003366;
+            line-height: 1;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-weight: 400;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Impact Statement */
+        .impact-statement {
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            color: white;
+            padding: 45px 55px;
+            margin: 40px 0;
+            position: relative;
+            border-left: 6px solid #00a8e1;
+            box-shadow: 0 8px 32px rgba(0, 51, 102, 0.2);
+            overflow: hidden;
+        }
+
+        .impact-statement::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 168, 225, 0.1) 0%, transparent 70%);
+            animation: rotateGradient 10s linear infinite;
+        }
+
+        @keyframes rotateGradient {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .impact-statement-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00a8e1;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-statement-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .impact-statement-text {
+            flex: 1;
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.5;
+            padding-right: 40px;
+        }
+
+        .impact-statement-value {
+            font-size: 68px;
+            font-weight: 900;
+            color: #00a8e1;
+            white-space: nowrap;
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(0, 168, 225, 0.5);
+        }
+
+        /* Content Blocks */
+        .content-block p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        .content-block ul {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+
+        .content-block ul li {
+            padding-left: 32px;
+            position: relative;
+            margin-bottom: 18px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            transition: transform 0.2s ease;
+        }
+
+        .content-block ul li:hover {
+            transform: translateX(5px);
+        }
+
+        .content-block ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 6px;
+            height: 6px;
+            background: #00a8e1;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .content-block ul li:hover::before {
+            width: 8px;
+            height: 8px;
+            box-shadow: 0 0 10px rgba(0, 168, 225, 0.6);
+        }
+
+        /* Workflow Container */
+        .workflow-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            padding: 45px;
+            margin: 35px 0;
+            position: relative;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .workflow-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, #00a8e1 0%, #0066cc 100%);
+        }
+
+        .numbered-workflow {
+            counter-reset: workflow-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .numbered-workflow li {
+            counter-increment: workflow-counter;
+            position: relative;
+            padding: 25px 0 25px 80px;
+            margin-bottom: 0;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            border-bottom: 1px solid #d9dde4;
+            transition: all 0.3s ease;
+        }
+
+        .numbered-workflow li:last-child {
+            border-bottom: none;
+        }
+
+        .numbered-workflow li:hover {
+            background: rgba(255, 255, 255, 0.5);
+            padding-left: 85px;
+        }
+
+        .numbered-workflow li::before {
+            content: counter(workflow-counter);
+            position: absolute;
+            left: 0;
+            top: 25px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .numbered-workflow li:hover::before {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 51, 102, 0.5);
+        }
+
+        /* Image Section */
+        .image-section {
+            position: relative;
+            background: linear-gradient(to right, rgba(0, 51, 102, 0.92), rgba(0, 102, 204, 0.85)), 
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=1920&q=90') center/cover;
+            padding: 90px 80px;
+            margin: 50px 0;
+            color: white;
+            overflow: hidden;
+        }
+
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 50%, rgba(0, 168, 225, 0.2) 0%, transparent 60%);
+            animation: moveGradient 15s ease-in-out infinite;
+        }
+
+        @keyframes moveGradient {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(50px, 30px);
+            }
+        }
+
+        .image-section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-section-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00a8e1;
+            margin-bottom: 20px;
+        }
+
+        .image-section h2 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 32px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            max-width: 800px;
+        }
+
+        .image-section p {
+            font-size: 20px;
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 900px;
+            margin-bottom: 20px;
+        }
+
+        .image-section strong {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Technical System Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin: 40px 0;
+        }
+
+        .tech-item {
+            padding: 32px;
+            background: white;
+            border: 1px solid #e1e5eb;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+
+        .tech-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: #00a8e1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .tech-item:hover {
+            border-color: #00a8e1;
+            box-shadow: 0 6px 20px rgba(0, 168, 225, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .tech-item:hover::before {
+            opacity: 1;
+        }
+
+        .tech-item h4 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 16px;
+        }
+
+        .tech-item p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin: 0;
+        }
+
+        /* Deployment Models */
+        .deployment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin: 40px 0;
+        }
+
+        .deployment-card {
+            background: #f5f7fa;
+            padding: 40px;
+            position: relative;
+            border-top: 5px solid #003366;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .deployment-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(0, 51, 102, 0.12);
+        }
+
+        .deployment-card-label {
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00a8e1;
+            margin-bottom: 16px;
+        }
+
+        .deployment-card h4 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .deployment-card p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4a4a4a;
+        }
+
+        /* Why Now */
+        .why-now-list {
+            margin: 40px 0;
+        }
+
+        .why-now-item {
+            background: white;
+            border: 1px solid #e1e5eb;
+            padding: 32px;
+            margin: 16px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+            border-left: 4px solid #00a8e1;
+        }
+
+        .why-now-item:hover {
+            box-shadow: 0 4px 16px rgba(0, 168, 225, 0.12);
+            transform: translateX(8px);
+            border-left-width: 6px;
+        }
+
+        .why-now-item p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin: 0;
+        }
+
+        /* Side Note */
+        .side-note {
+            background: #fffbf0;
+            border-left: 4px solid #ffa500;
+            padding: 28px 36px;
+            margin: 35px 0;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4a4a4a;
+        }
+
+        /* Divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #e1e5eb 50%, transparent 100%);
+            margin: 40px 0;
+        }
+
+        /* Conclusion Section */
+        .conclusion-section {
+            background: linear-gradient(135deg, #003366 0%, #004080 100%);
+            color: white;
+            padding: 80px;
+            margin-top: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .conclusion-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #00a8e1 0%, #0066cc 100%);
+        }
+
+        .conclusion-section::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 168, 225, 0.2) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .conclusion-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .conclusion-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00a8e1;
+            margin-bottom: 24px;
+        }
+
+        .conclusion-section h2 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 32px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .conclusion-section p {
+            font-size: 20px;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        /* References */
+        .references {
+            background: #f5f7fa;
+            padding: 60px 80px;
+            margin-top: 0;
+            border-top: 1px solid #d9dde4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .references-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .references h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #003366;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+        }
+
+        .references ol {
+            counter-reset: ref-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .references ol li {
+            counter-increment: ref-counter;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .references ol li::before {
+            content: counter(ref-counter);
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+            color: #003366;
+            font-size: 14px;
+        }
+
+        .references a {
+            color: #00a8e1;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .references a:hover {
+            color: #0066cc;
+            text-decoration: underline;
+        }
+
+        strong {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        sup {
+            font-size: 11px;
+            font-weight: 700;
+            color: #00a8e1;
+        }
+
+        @media print {
+            .grid-background, .particles-container, .orb, .progress-bar, .scroll-indicator {
+                display: none;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .hero {
+                height: 400px;
+            }
+        }
+
+        @page {
+            size: letter;
+            margin: 0.75in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="grid-background"></div>
+    
+    <div class="particles-container" id="particlesContainer"></div>
+    
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-label">Overview</div>
+                <h1>Machine-Verified Trades</h1>
+                <p class="tagline">A workforce + AI systems approach to compressing time-to-productivity in skilled trades</p>
+            </div>
+            <div class="scroll-indicator">
+                <div></div>
+                <span>Scroll</span>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="exec-summary">
+            <div class="exec-summary-content">
+                <h2>Executive Summary</h2>
+                <div class="key-points">
+                    <div class="key-point" data-aos="fade-up" data-aos-delay="100">
+                        <span class="key-point-number">20:1</span>
+                        <div class="key-point-title">Critical labor shortage</div>
+                        <div class="key-point-text">20 job openings for every net new employee in critical skilled trades, creating ~584K annual openings and $5.3B in churn costs</div>
+                    </div>
+                    <div class="key-point" data-aos="fade-up" data-aos-delay="200">
+                        <span class="key-point-number">3–5 yrs</span>
+                        <div class="key-point-title">Time-to-mastery gap</div>
+                        <div class="key-point-text">Current apprenticeship models take 3-5 years while demand accelerates globally, requiring 2.8M additional workers by 2030</div>
+                    </div>
+                    <div class="key-point" data-aos="fade-up" data-aos-delay="300">
+                        <span class="key-point-number">AI + AR</span>
+                        <div class="key-point-title">Solution approach</div>
+                        <div class="key-point-text">Real-time guidance and continuous audit system that compresses ramp time while maintaining safety and quality standards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            
+            <!-- Section 1: The Problem -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">01 / The Challenge</div>
+                <h2 class="section-title">The problem</h2>
+                
+                <p class="section-intro">
+                    The U.S. is hitting a binding constraint in the physical economy: we have large, fast-rising demand for electricians, welders, construction laborers/helpers, and adjacent roles, while the pipeline to produce "job-ready" workers is slow and leaky. McKinsey's analysis of critical skilled roles (BLS 2022–2032 projections) finds <strong>~20 job openings for every 1 net new employee</strong>, implying <strong>~584,000 annual openings</strong> across a set of critical roles.¹
+                </p>
+
+                <div class="stats-hero" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <span class="stat-number">20:1</span>
+                        <span class="stat-label">Job openings per net new employee</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">584K</span>
+                        <span class="stat-label">Annual openings in critical roles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4–5 yrs</span>
+                        <span class="stat-label">Apprenticeship for electricians</span>
+                    </div>
+                </div>
+
+                <p class="section-intro" style="font-size: 22px; font-weight: 400; color: #003366; margin-top: 40px;">
+                    This is not just "we need more applicants." It's a <strong>time-to-mastery mismatch</strong>.
+                </p>
+
+                <div class="content-block" data-aos="fade-up">
+                    <ul>
+                        <li>Many roles require <strong>~3 years of apprenticeship</strong> on average, and electricians often require <strong>4–5 years</strong>.¹</li>
+                        <li>Turnover and churn are structurally high. McKinsey estimates <strong>&gt;$5.3B/year</strong> in talent acquisition + training costs driven by churn (excluding broader productivity loss).¹</li>
+                        <li>These constraints collide with the geographic reality. Major infrastructure projects pop up everywhere, but labor is not perfectly mobile. Contractors often need a traveling workforce, communities want jobs, but locals can't ramp fast enough.</li>
+                        <li>A second, under-discussed failure mode is that <strong>training and employment aren't reliably connected</strong>. Community college and apprenticeship pathways can be slow, inconsistent, and often fail to guarantee steady work after completion. Workers may "do the training," then still go in blind at the job site, or churn out because the first months are low-skill tasks, unstable scheduling, or poor supervision.</li>
+                        <li>Demand is also accelerating globally. Between now and 2030, McKinsey cites that the <strong>global renewables industry will need an additional 1.1 million blue-collar workers</strong> to develop and construct wind and solar plants and <strong>another 1.7 million workers to operate and maintain them</strong>.¹</li>
+                    </ul>
+                </div>
+
+                <div class="impact-statement" data-aos="fade-up">
+                    <div class="impact-statement-label">Economic Impact</div>
+                    <div class="impact-statement-content">
+                        <div class="impact-statement-text">
+                            Annual cost of churn in talent acquisition and training across critical skilled trades
+                        </div>
+                        <div class="impact-statement-value">$5.3B</div>
+                    </div>
+                </div>
+
+                <div class="impact-statement" data-aos="fade-up" data-aos-delay="100">
+                    <div class="impact-statement-label">Global Workforce Demand</div>
+                    <div class="impact-statement-content">
+                        <div class="impact-statement-text">
+                            Additional blue-collar workers needed globally in renewables by 2030—1.1M for development and construction, 1.7M for operations and maintenance
+                        </div>
+                        <div class="impact-statement-value">2.8M</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 2: The Idea -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">02 / The Solution</div>
+                <h2 class="section-title">The idea, in an O&M workflow</h2>
+                
+                <p class="section-intro">
+                    We are building an AI guidance + audit system for skilled physical work, delivered through AR glasses + mobile, that an O&M or contractor can use to widen recruiting, shorten ramp time, and improve safety and quality.
+                </p>
+
+                <div class="workflow-container" data-aos="fade-up">
+                    <ol class="numbered-workflow">
+                        <li><strong>O&M sets the job context</strong> by selecting the work order and applicable procedure set (site constraints, code requirements, equipment manuals, checklists, and "as-built" context where available).</li>
+                        <li><strong>A novice or transitioning technician executes the job on-site</strong> wearing AR glasses. The system recognizes the work context and provides step-by-step guidance tied to the correct procedure and current task phase.</li>
+                        <li><strong>Continuous audit runs in parallel</strong>. The system checks that required preconditions are satisfied, verifies safety steps, and flags deviations early.</li>
+                        <li><strong>Remote expert escalation is triggered only when needed</strong>. When model confidence is low or something looks inconsistent, the system packages the last N seconds of context plus a structured "expected vs observed" diff for a remote expert ("call-a-journeyman").</li>
+                        <li><strong>Certification-grade documentation is produced automatically</strong>. Every job generates a signed record of steps performed, checks passed/failed, and captured evidence (photos/video snippets), including who and what authorized exceptions.</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Vision Section with Background -->
+        <div class="image-section" data-aos="fade">
+            <div class="image-section-content">
+                <div class="image-section-label">Our Vision</div>
+                <h2>Vision, dignity + continuous work as a modern skilled-work pathway</h2>
+                <p>
+                    People spend most of their waking lives at work. Our goal is to make skilled trades a true mobility engine: <strong>stable, respected work with continuous upskilling</strong>, where learning compounds rather than resets when projects end.
+                </p>
+                <p>
+                    The long-run thesis is simple: if we can shorten time-to-productivity safely, then (1) more people can enter skilled work who otherwise wouldn't have access, (2) contractors can staff projects faster and locally, and (3) workers can build portable, verifiable credentials over time, closer to the "always employable" property of gig platforms, but for skilled, high-impact work.
+                </p>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+
+            <!-- Section 3: What We're Building -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">03 / Product Overview</div>
+                <h2 class="section-title">What we're building</h2>
+                
+                <p class="section-intro">
+                    We are building an <strong>AI guidance + audit system</strong> for skilled physical work, delivered through <strong>AR glasses + mobile</strong>, with two outcomes.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 40px 0;">
+                    <div data-aos="fade-right">
+                        <h3 style="font-size: 28px; font-weight: 700; color: #003366; margin-bottom: 20px;">1. Compress time-to-productivity</h3>
+                        <p style="font-size: 17px; line-height: 1.8; color: #4a4a4a;">
+                            Transform job sites into a structured learn-while-doing loop for novice and transitioning workers, dramatically reducing the traditional 3-5 year ramp time.
+                        </p>
+                    </div>
+                    <div data-aos="fade-left">
+                        <h3 style="font-size: 28px; font-weight: 700; color: #003366; margin-bottom: 20px;">2. Increase safety & quality</h3>
+                        <p style="font-size: 17px; line-height: 1.8; color: #4a4a4a;">
+                            Continuous audit catches subtle but consequential deviations before they become incidents or rework, ensuring compliance at every step.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 4: Core Technical System -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">04 / Technical Architecture</div>
+                <h2 class="section-title">Core technical system (procedural world model + audit)</h2>
+                
+                <p class="section-intro">
+                    At the core is a <strong>procedural world model</strong>, a representation of how a task should unfold in the real world, including steps, tool/object interactions, required preconditions, safety constraints, and acceptable tolerances.
+                </p>
+
+                <p style="font-size: 18px; line-height: 1.8; color: #4a4a4a; margin-bottom: 35px;">
+                    Concretely, the system combines:
+                </p>
+
+                <div class="tech-grid">
+                    <div class="tech-item" data-aos="zoom-in" data-aos-delay="100">
+                        <h4>Perception (scene understanding)</h4>
+                        <p>Detect relevant objects, components, instruments, and PPE, track hands/tools, recognize task phase from video.</p>
+                    </div>
+                    <div class="tech-item" data-aos="zoom-in" data-aos-delay="200">
+                        <h4>Procedure graph (task structure)</h4>
+                        <p>A directed graph/state machine of steps (for example, lockout/tagout verified → valve closed → pressure bled → joint prepped → torque to spec → inspect → document), with explicit constraints and branching conditions.</p>
+                    </div>
+                    <div class="tech-item" data-aos="zoom-in" data-aos-delay="300">
+                        <h4>Real-time audit + correction</h4>
+                        <p>Compare observed actions to the procedure graph, flag deviations, missing checks, or unsafe states, propose the minimal corrective action (for example, stop and verify isolation before opening, this fitting orientation conflicts with spec).</p>
+                    </div>
+                    <div class="tech-item" data-aos="zoom-in" data-aos-delay="400">
+                        <h4>Uncertainty gating + escalation</h4>
+                        <p>When model confidence is low, the system does not guess, it escalates to a remote expert with structured context.</p>
+                    </div>
+                </div>
+
+                <div class="side-note" data-aos="fade-up">
+                    <strong>Why a procedural world model is required:</strong> Without an explicit model of what is supposed to be happening, you cannot reliably (a) detect when someone is doing the wrong thing, (b) localize the error to a specific step/assumption, or (c) generate a safe fix rather than generic advice.
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 5: Data Strategy -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">05 / Competitive Moat</div>
+                <h2 class="section-title">Data strategy and moat</h2>
+                
+                <p class="section-intro">
+                    AR hardware will commoditize. The moat is workflow intelligence: the proprietary dataset, procedure library, and evaluation harness that make the model reliable in messy real sites.
+                </p>
+
+                <p style="font-size: 18px; line-height: 1.8; color: #4a4a4a; margin-bottom: 30px;">
+                    We will build this via scripted, high-quality data collection, not opportunistic scraping:
+                </p>
+
+                <div class="content-block">
+                    <ul>
+                        <li>Capture long-horizon videos of experts performing real tasks with intentional variation (different sites, parts, weather, lighting, error cases).</li>
+                        <li>Pair video with ground truth artifacts (checklists, torque specs, code constraints, as-built drawings, outcomes).</li>
+                        <li>Annotate procedural structure (step boundaries, required checks, hazard states), not just objects.</li>
+                        <li>Train and evaluate with explicit metrics: step accuracy, deviation detection recall, false-alarm rate, time-to-intervention, and expert escalation precision.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 6: Deployment Models -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">06 / Go-to-Market</div>
+                <h2 class="section-title">Deployment models</h2>
+
+                <div class="deployment-grid">
+                    <div class="deployment-card" data-aos="flip-left" data-aos-delay="100">
+                        <div class="deployment-card-label">Model A</div>
+                        <h4>Tech enablement layer for O&M / contractors</h4>
+                        <p>Sell/lease the system to operators and contractors that need to widen recruiting and reduce ramp time. Value props include faster onboarding, fewer safety incidents, higher first-time-right, and verifiable documentation.</p>
+                    </div>
+                    <div class="deployment-card" data-aos="flip-left" data-aos-delay="200">
+                        <div class="deployment-card-label">Model B</div>
+                        <h4>Full-stack services ("Machine-Verified Trades")</h4>
+                        <p>Operate as a services company that hires minimally trained local workers, equips them with the system, and delivers turnkey projects. Remote experts cover edge cases. This avoids slow tool adoption cycles and creates the strongest data flywheel. Over time, license the platform to larger contractors.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Section 7: Why Now -->
+            <div class="section" data-aos="fade-up">
+                <div class="section-number">07 / Market Timing</div>
+                <h2 class="section-title">Why now</h2>
+
+                <div class="why-now-list">
+                    <div class="why-now-item" data-aos="fade-right" data-aos-delay="100">
+                        <p><strong>Wage pressure and scarcity are persistent.</strong> McKinsey notes average wages in these sectors rose <strong>&gt;20% since Q1 2020</strong> and the reset is effectively permanent.¹</p>
+                    </div>
+
+                    <div class="why-now-item" data-aos="fade-right" data-aos-delay="200">
+                        <p><strong>Demand accelerators are real.</strong> McKinsey notes Bipartisan Infrastructure Law spending peaks around <strong>2027–28</strong> and could expand job market supply by <strong>~345,000 jobs</strong>.¹</p>
+                    </div>
+
+                    <div class="why-now-item" data-aos="fade-right" data-aos-delay="300">
+                        <p><strong>The tooling stack is newly viable.</strong> Edge perception, streaming video, and lightweight AR have crossed a threshold where on-site guidance + audit is feasible, if you solve reliability and workflow modeling.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Conclusion Section -->
+        <div class="conclusion-section" data-aos="fade-up">
+            <div class="conclusion-content">
+                <div class="conclusion-label">Moving Forward</div>
+                <h2>Building the future of skilled work</h2>
+                <p>
+                    Machine-Verified Trades represents a fundamental shift in how we approach workforce development in critical infrastructure sectors. By combining AI-powered guidance with continuous audit, we're not just solving today's labor shortage—we're creating a sustainable pathway for skilled workers to thrive in an evolving economy.
+                </p>
+                <p>
+                    The convergence of urgent market demand, technological readiness, and infrastructure investment creates a unique window of opportunity. With the right execution, we can compress time-to-productivity while maintaining the safety and quality standards that high-consequence work demands.
+                </p>
+            </div>
+        </div>
+
+        <!-- References -->
+        <div class="references">
+            <div class="references-content">
+                <h3>References</h3>
+                <ol>
+                    <li>McKinsey & Company, "Tradespeople wanted: The need for critical trade skills in the US" (Apr 9, 2024). <a href="https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/tradespeople-wanted-the-need-for-critical-trade-skills-in-the-us" target="_blank">mckinsey.com</a></li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Create Floating Particles
+        const particlesContainer = document.getElementById('particlesContainer');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
